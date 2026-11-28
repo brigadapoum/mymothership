@@ -30,8 +30,8 @@
       "min": 0,
       "label": "Кровотечение"
     },
-    "biography": "<p><em>Старпом, 41 год. Холодный расчёт.</em></p><p><strong>Вид:</strong> чёрное каре, серьги, тяжёлый взгляд, термокружка.</p><p><strong>Манера:</strong> считает вслух, отвечает вопросом на вопрос.</p><p><strong>Чем думает:</strong> голова-калькулятор.</p><p><strong>Желание:</strong> капитанское кресло — Компания намекнула, что место освободится, если Ферро оступится.</p><p><strong>Польза:</strong> навигация по документам, расчёт топлива и высоты, знает регламенты Компании наизусть.</p><p><strong>Где в момент удара:</strong> мостик.</p>",
-    "notes": "<h3>Тайна</h3><p>Уже докладывала Компании о прежних нарушениях капитана. Выжить и сдать его — её шанс.</p><h3>Как держится</h3><p><strong>Голосует:</strong> за тех, кто побеждает. Предлагает самые разумные и самые жестокие решения: «Кормим тем, кто ранен — они всё равно не дотянут».</p><p><strong>Где ломается:</strong> если у неё отберут контроль над ситуацией.</p><h3>Связи</h3><p><strong>Капитан Ферро</strong> — его ты готова сдать Компании.</p><h3>Смотрителю</h3><p><strong>Если играет игрок:</strong> роль манипулятора и переговорщика с тварью.</p><p><strong>Если NPC:</strong> главный кандидат в предатели — вступает в сговор с тварью или капитаном.</p>",
+    "biography": "<p><em>Старпом, 41 год. Холодный расчёт.</em></p><p><strong>Вид:</strong> чёрные волосы, серьги, пристальный взгляд, термокружка.</p><p><strong>Манера:</strong> отвечает вопросом на вопрос.</p><p><strong>О чём думает:</strong> о порядке.</p><p><strong>Желание:</strong> капитанское кресло — Компания намекнула, что место освободится, если Ферро оступится.</p><p><strong>Польза:</strong> навигация по документам, расчёт топлива и высоты, знает регламенты Компании наизусть.</p><p><strong>Где в момент удара:</strong> мостик.</p><p><strong>Антипатия:</strong> <strong>Капитан Ферро</strong> — его промахи — её шанс на капитанское кресло.</p>",
+    "notes": "",
     "weight": {
       "current": 0,
       "capacity": 0
@@ -277,11 +277,11 @@
       "_key": "!actors.items!iBVjcw4L0CCU0qfD.37VZvXzPI48tGqPP"
     },
     {
-      "name": "Униформа экипажа",
+      "name": "Униформа Компании",
       "type": "armor",
       "img": "systems/mothership-fr/images/icons/armor/standard_crew_attire.png",
       "system": {
-        "description": "<p>Стандартная униформа экипажа. ПБ 1.</p>",
+        "description": "<p>Униформа Компании. ПБ 1.</p>",
         "armorPoints": 1,
         "damageReduction": 0,
         "speed": "Normal",
@@ -292,7 +292,7 @@
         "features": "",
         "equipped": true
       },
-      "_id": "CPji6gTu5q9xh5bW",
+      "_id": "8PxNhBjQhZMOo9oh",
       "effects": [],
       "flags": {},
       "folder": null,
@@ -305,7 +305,7 @@
         "systemId": "mothership-fr",
         "systemVersion": "1.8.21"
       },
-      "_key": "!actors.items!iBVjcw4L0CCU0qfD.CPji6gTu5q9xh5bW"
+      "_key": "!actors.items!iBVjcw4L0CCU0qfD.8PxNhBjQhZMOo9oh"
     },
     {
       "name": "Портативный терминал с регламентами Компании",
@@ -333,7 +333,7 @@
       "_key": "!actors.items!iBVjcw4L0CCU0qfD.4WpNS2vkFi0ydiyr"
     },
     {
-      "name": "Термокружка",
+      "name": "Термокружка с неизменным кофе",
       "type": "item",
       "img": "systems/mothership-fr/images/icons/equipment/lunch_box.png",
       "system": {
@@ -342,7 +342,7 @@
         "weight": 0,
         "cost": 0
       },
-      "_id": "nObvfmerfDbChVNa",
+      "_id": "9oPSz4ua3DijwGvL",
       "effects": [],
       "flags": {},
       "folder": null,
@@ -355,7 +355,7 @@
         "systemId": "mothership-fr",
         "systemVersion": "1.8.21"
       },
-      "_key": "!actors.items!iBVjcw4L0CCU0qfD.nObvfmerfDbChVNa"
+      "_key": "!actors.items!iBVjcw4L0CCU0qfD.9oPSz4ua3DijwGvL"
     },
     {
       "name": "Безделушка: дневник обид",

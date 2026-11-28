@@ -30,8 +30,8 @@
       "min": 0,
       "label": "Кровотечение"
     },
-    "biography": "<p><em>Химик-аналитик, 37 лет. Меряет чистоту газа.</em></p><p><strong>Вид:</strong> очки, аккуратная коса, безупречно чистый лабораторный халат поверх скафандра, сменные перчатки, флаконы проб на поясе.</p><p><strong>Манера:</strong> точные формулировки, не терпит «примерно».</p><p><strong>Чем думает:</strong> приборы; верит только цифрам.</p><p><strong>Желание:</strong> идеальный анализ улова — от него зависит её премия.</p><p><strong>Польза:</strong> знает, что в цистернах; может определить, чем дышит тварь, что ей вредно и как поведёт себя газ при пожаре.</p><p><strong>Где в момент удара:</strong> лаборатория проб.</p>",
-    "notes": "<h3>Тайна</h3><p>Это она сказала капитану, что в колонне газ гуще и квоту можно закрыть за один заход. Перед заходом видела в пробах органику — и промолчала, чтобы не потерять премию.</p><h3>Как держится</h3><p><strong>Голосует:</strong> довезти улов до станции.</p><p><strong>Где ломается:</strong> когда её пробы покажут, что органика — это кладка.</p><h3>Связи</h3><p><strong>Капитан Ферро</strong> — вы оба виноваты в заходе в колонну.</p><h3>Смотрителю</h3><p><strong>Если играет игрок:</strong> главный инструмент «Разгадать».</p><p><strong>Если NPC:</strong> прячет пробы и данные; их надо найти в лаборатории.</p>",
+    "biography": "<p><em>Химик-аналитик, 37 лет. Меряет чистоту газа.</em></p><p><strong>Вид:</strong> очки, аккуратная коса, безупречно чистый лабораторный халат, сменные перчатки, флаконы проб на поясе.</p><p><strong>Манера:</strong> точные формулировки, «приблизительно».</p><p><strong>О чём думает:</strong> о приборах.</p><p><strong>Желание:</strong> доставить улов, выжить, исполнять свои обязанности.</p><p><strong>Польза:</strong> знает, что в цистернах.</p><p><strong>Где в момент удара:</strong> лаборатория проб.</p><p><strong>Антипатия:</strong> <strong>Ханна</strong> — ей нужен живой образец твари, а Йоко — чистый улов на станцию.</p>",
+    "notes": "",
     "weight": {
       "current": 0,
       "capacity": 0
@@ -277,22 +277,22 @@
       "_key": "!actors.items!VGXLOl1Ue4AAl2YE.JD9ni01PAbMK0jIo"
     },
     {
-      "name": "Скафандр под лабораторным халатом",
+      "name": "Лабораторный халат",
       "type": "armor",
-      "img": "systems/mothership-fr/images/icons/armor/vaccsuit.png",
+      "img": "systems/mothership-fr/images/icons/armor/standard_crew_attire.png",
       "system": {
-        "description": "<p>Скафандр (12 часов кислорода, скорость [−]), сверху — безупречный халат. ПБ 3.</p>",
-        "armorPoints": 3,
+        "description": "<p>Безупречно чистый лабораторный халат. ПБ 1.</p>",
+        "armorPoints": 1,
         "damageReduction": 0,
-        "speed": "[-]",
-        "oxygenMax": 12,
-        "oxygenCurrent": 12,
+        "speed": "Normal",
+        "oxygenMax": 0,
+        "oxygenCurrent": 0,
         "weight": 0,
-        "cost": 10000,
+        "cost": 100,
         "features": "",
         "equipped": true
       },
-      "_id": "Fxy2atVmimFIwFsM",
+      "_id": "faNL8fDmmKLc6nzi",
       "effects": [],
       "flags": {},
       "folder": null,
@@ -305,7 +305,7 @@
         "systemId": "mothership-fr",
         "systemVersion": "1.8.21"
       },
-      "_key": "!actors.items!VGXLOl1Ue4AAl2YE.Fxy2atVmimFIwFsM"
+      "_key": "!actors.items!VGXLOl1Ue4AAl2YE.faNL8fDmmKLc6nzi"
     },
     {
       "name": "Комплект для сбора образцов",
@@ -383,31 +383,6 @@
       "_key": "!actors.items!VGXLOl1Ue4AAl2YE.v9SAdhShXwVG8M6u"
     },
     {
-      "name": "Безделушка: брошюра «Симптомы паразитарной инфекции»",
-      "type": "item",
-      "img": "systems/mothership-fr/images/icons/equipment/challenge_coin.png",
-      "system": {
-        "description": "<p>Безделушка из таблицы к100 листа персонажа 1e.</p>",
-        "quantity": 1,
-        "weight": 0,
-        "cost": 0
-      },
-      "_id": "hkXbFdGef2zRlZe2",
-      "effects": [],
-      "flags": {},
-      "folder": null,
-      "sort": 900000,
-      "ownership": {
-        "default": 0
-      },
-      "_stats": {
-        "coreVersion": "13.351",
-        "systemId": "mothership-fr",
-        "systemVersion": "1.8.21"
-      },
-      "_key": "!actors.items!VGXLOl1Ue4AAl2YE.hkXbFdGef2zRlZe2"
-    },
-    {
       "name": "Нашивка: «Вообще-то, я тут учёный»",
       "type": "item",
       "img": "systems/mothership-fr/images/icons/equipment/challenge_coin.png",
@@ -421,7 +396,7 @@
       "effects": [],
       "flags": {},
       "folder": null,
-      "sort": 1000000,
+      "sort": 900000,
       "ownership": {
         "default": 0
       },

@@ -95,3 +95,14 @@ test("слой рисуется: у игрока без кнопок смотр�
   assert.equal((gm.match(/data-start="give"/g) ?? []).length, 9);
 });
 
+
+test("листы экипажа: заметки пусты, у каждого есть симпатия или антипатия", () => {
+  const dir = path.join(root, "src", "packs", "vp-crew");
+  const crew = JSON.parse(fs.readFileSync(path.join(root, "assets", "vp", "crew.json"), "utf8")).crew;
+  for (const c of crew) {
+    const a = JSON.parse(fs.readFileSync(path.join(dir, `${c.slug}.json`), "utf8"));
+    if (a.type === "character") assert.equal(a.system.notes, "", `${c.slug}: заметки не пусты`);
+    assert.ok(/Симпатия:|Антипатия:/.test(a.system.biography), `${c.slug}: нет связей`);
+    assert.ok(!/Связи|Тайна/.test(a.system.biography), `${c.slug}: в биографии старые разделы`);
+  }
+});

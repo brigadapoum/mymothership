@@ -60,6 +60,36 @@ export async function ensureAllCrew() {
   return out;
 }
 
+// Ревизия листов экипажа в компендиуме. Поднять, когда меняются биографии, заметки или снаряжение,
+// — смотритель получит предложение обновить листы в мире.
+export const CREW_REV = 2; // 2 — правки автора 2026-11-29: био, снаряжение, симпатии/антипатии, заметки очищены
+
+/** Обновить листы экипажа в мире из компендиума: биография, заметки, снаряжение и навыки.
+ *  Характеристики, здоровье, стресс, владельцы и токены не трогаем — их могли поменять за игрой. */
+async function refreshCrewSheets() {
+  const pack = game.packs.get(PACK);
+  if (!pack) { ui.notifications.error("MyMothership: не найден компендиум «Восходящий поток — экипаж»."); return 0; }
+  let n = 0;
+  for (const c of crew) {
+    const a = crewActor(c.slug);
+    if (!a) continue;
+    const src = await pack.getDocument(c.actorId);
+    if (!src) continue;
+    const data = { "system.biography": src.system.biography ?? "" };
+    if (a.type === "character") data["system.notes"] = src.system.notes ?? "";
+    else data["system.description"] = src.system.description ?? "";
+    await a.update(data);
+    const ids = a.items.map((i) => i.id);
+    if (ids.length) await a.deleteEmbeddedDocuments("Item", ids);
+    const items = src.items.map((i) => i.toObject());
+    if (items.length) await a.createEmbeddedDocuments("Item", items, { keepId: true });
+    n += 1;
+  }
+  await game.settings.set(MODULE_ID, "vpCrewRev", CREW_REV);
+  ui.notifications.info(n ? `Листы экипажа обновлены: ${n}.` : "Экипажа в мире нет — нечего обновлять.");
+  return n;
+}
+
 async function importAll() {
   let n = 0;
   for (const c of crew) if (!crewActor(c.slug) && await ensureActor(c)) n += 1;
@@ -371,7 +401,14 @@ function adminClass() {
         create: async function () { await createStart(); this.render(); },
         view: function () { startScene()?.view(); },
         activate: async function () { await startScene()?.activate(); this.render(); },
-        crew: async function () { await importAll(); this.render(); }
+        crew: async function () { await importAll(); this.render(); },
+        refreshSheets: async function () {
+          const ok = await foundry.applications.api.DialogV2.confirm({
+            window: { title: "Обновить листы экипажа" },
+            content: "<p>Заменить в листах экипажа биографию, заметки и снаряжение на версию из модуля?</p><p>Характеристики, здоровье, стресс, владельцы и токены останутся как есть. Предметы, добавленные за игрой, пропадут.</p>"
+          });
+          if (ok) { await refreshCrewSheets(); this.render(); }
+        }
       }
     };
     async _renderHTML() {
@@ -386,7 +423,8 @@ function adminClass() {
           : `<p>Сцены ещё нет.</p><p class="mm-sa-row"><button type="button" data-action="create">Создать и сделать активной</button></p>`}
         <h3>Экипаж</h3>
         <p>В мире ${inWorld} из ${crew.length}. Остальных модуль добавит из компендиума, когда вы откроете их карточку или отдадите игроку.</p>
-        <p class="mm-sa-row"><button type="button" data-action="crew" ${inWorld === crew.length ? "disabled" : ""}>Добавить весь экипаж в мир</button></p>
+        <p class="mm-sa-row"><button type="button" data-action="crew" ${inWorld === crew.length ? "disabled" : ""}>Добавить весь экипаж в мир</button><button type="button" data-action="refreshSheets" ${inWorld ? "" : "disabled"}>Обновить листы из модуля</button></p>
+        <p>«Обновить листы» перенесёт в мир свежие биографии, заметки и снаряжение из модуля; характеристики, здоровье и владельцы не меняются.</p>
         <h3>Музыка</h3>
         <p>${pl ? `Плейлист «${esc(pl.name)}»: треков ${pl.sounds.size}. Кнопки — в шапке экрана.` : `Плейлиста «${esc(PLAYLIST)}» нет — создайте его (можно загрузить целую папку), и в шапке экрана появятся кнопки музыки.`}</p>
       </section>`;
@@ -400,6 +438,7 @@ export function registerStartScreen() {
   Hooks.once("init", () => {
     game.settings.register(MODULE_ID, "vpTaken", { scope: "world", config: false, type: Object, default: {}, onChange: () => refresh() });
     game.settings.register(MODULE_ID, "vpStartOffered", { scope: "world", config: false, type: Boolean, default: false });
+    game.settings.register(MODULE_ID, "vpCrewRev", { scope: "world", config: false, type: Number, default: 0 });
     game.settings.registerMenu(MODULE_ID, "vpStartMenu", {
       name: "Восходящий поток — экран начала",
       label: "Открыть",
@@ -422,6 +461,16 @@ export function registerStartScreen() {
           content: "<p>Создать сцену-экран начала — название, судовой паспорт «Пеликана», галерея экипажа — и сделать её активной?</p><p>Потом это есть в настройках модуля: «Восходящий поток — экран начала».</p>"
         });
         if (ok) await createStart();
+      }
+      const inWorld = crew.some((c) => crewActor(c.slug));
+      if (!inWorld) await game.settings.set(MODULE_ID, "vpCrewRev", CREW_REV);
+      else if (setting("vpCrewRev", 0) < CREW_REV) {
+        const ok = await foundry.applications.api.DialogV2.confirm({
+          window: { title: "Восходящий поток: листы экипажа" },
+          content: "<p>В модуле новые листы экипажа: биографии, снаряжение, симпатии и антипатии; заметки очищены.</p><p>Обновить листы в мире? Характеристики, здоровье, стресс, владельцы и токены останутся как есть.</p><p>Потом это есть в настройках модуля: «Восходящий поток — экран начала».</p>"
+        });
+        if (ok) await refreshCrewSheets();
+        else await game.settings.set(MODULE_ID, "vpCrewRev", CREW_REV);
       }
     }
     refresh();

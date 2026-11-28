@@ -30,8 +30,8 @@
       "min": 0,
       "label": "Кровотечение"
     },
-    "biography": "<p><em>Врач, 45 лет. Режет и шьёт.</em></p><p><strong>Вид:</strong> кудри, шрамы на щеке, закатанные рукава, следы старых ожогов на руках, в кармане фляжка.</p><p><strong>Манера:</strong> чёрный юмор, ни во что не верит.</p><p><strong>Чем думает:</strong> скальпель.</p><p><strong>Желание:</strong> образец твари — частная биолаборатория заплатит больше, чем Компания платит за весь рейс.</p><p><strong>Польза:</strong> медицина; вскрытие покажет, как тварь управляет мёртвым телом.</p><p><strong>Где в момент удара:</strong> медотсек.</p>",
-    "notes": "<h3>Тайна</h3><p>Работает под чужим именем: лицензию отобрали после смерти пациента.</p><h3>Как держится</h3><p><strong>Голосует:</strong> сохранить тварь живой. Тайно может договориться с ней.</p><p><strong>Где ломается:</strong> если её разоблачат или если тварь предложит ей знание, которого нет ни у кого.</p><h3>Связи</h3><p><strong>Тед</strong> хочет, чтобы не осталось ни твари, ни свидетелей; ты у него первая в списке нелояльных.</p><h3>Смотрителю</h3><p><strong>Если играет игрок:</strong> лечит, но у неё своя игра.</p><p><strong>Если NPC:</strong> джокер — опасна непредсказуемостью.</p>",
+    "biography": "<p><em>Врач, 45 лет. Режет и шьёт.</em></p><p><strong>Вид:</strong> кудри, шрамы на щеке, закатанные рукава, следы старых ожогов на руках, в кармане фляжка.</p><p><strong>Манера:</strong> чёрный юмор, ни во что не верит.</p><p><strong>Чем думает:</strong> скальпель.</p><p><strong>Желание:</strong> образец твари — частная биолаборатория заплатит больше, чем Компания платит за весь рейс.</p><p><strong>Польза:</strong> медицина; вскрытие покажет, как тварь управляет мёртвым телом.</p><p><strong>Где в момент удара:</strong> медотсек.</p><p><strong>Антипатия:</strong> <strong>Тед</strong> — сторожевой пёс Компании. <strong>Йоко</strong> — компанейская отличница, которая встанет между ней и образцом.</p>",
+    "notes": "",
     "weight": {
       "current": 0,
       "capacity": 0
@@ -378,31 +378,6 @@
       "_key": "!actors.items!hwckqpxPgiXrNa8M.oWtDjeJeKUKJOH7L"
     },
     {
-      "name": "Кислородный баллон с фильтрующей маской",
-      "type": "item",
-      "img": "systems/mothership-fr/images/icons/equipment/oxygen_tank.png",
-      "system": {
-        "description": "",
-        "quantity": 1,
-        "weight": 0,
-        "cost": 0
-      },
-      "_id": "BwNucXbCOkSwSXri",
-      "effects": [],
-      "flags": {},
-      "folder": null,
-      "sort": 800000,
-      "ownership": {
-        "default": 0
-      },
-      "_stats": {
-        "coreVersion": "13.351",
-        "systemId": "mothership-fr",
-        "systemVersion": "1.8.21"
-      },
-      "_key": "!actors.items!hwckqpxPgiXrNa8M.BwNucXbCOkSwSXri"
-    },
-    {
       "name": "Фляжка",
       "type": "item",
       "img": "systems/mothership-fr/images/icons/equipment/six_pack_of_beer.png",
@@ -416,7 +391,7 @@
       "effects": [],
       "flags": {},
       "folder": null,
-      "sort": 900000,
+      "sort": 800000,
       "ownership": {
         "default": 0
       },
@@ -428,7 +403,7 @@
       "_key": "!actors.items!hwckqpxPgiXrNa8M.cYenWqbIG1sppTq2"
     },
     {
-      "name": "Безделушка: кулон «Не реанимировать»",
+      "name": "Нашивка: «Не реанимировать»",
       "type": "item",
       "img": "systems/mothership-fr/images/icons/equipment/challenge_coin.png",
       "system": {
@@ -437,11 +412,11 @@
         "weight": 0,
         "cost": 0
       },
-      "_id": "FLVfUkOYM7f4UuO4",
+      "_id": "1nw9NtRyk3BOPqFB",
       "effects": [],
       "flags": {},
       "folder": null,
-      "sort": 1000000,
+      "sort": 900000,
       "ownership": {
         "default": 0
       },
@@ -450,32 +425,7 @@
         "systemId": "mothership-fr",
         "systemVersion": "1.8.21"
       },
-      "_key": "!actors.items!hwckqpxPgiXrNa8M.FLVfUkOYM7f4UuO4"
-    },
-    {
-      "name": "Нашивка: «Глупость не лечится»",
-      "type": "item",
-      "img": "systems/mothership-fr/images/icons/equipment/challenge_coin.png",
-      "system": {
-        "description": "<p>Нашивка из таблицы к100 листа персонажа 1e.</p>",
-        "quantity": 1,
-        "weight": 0,
-        "cost": 0
-      },
-      "_id": "649k5aLL4LcizFsF",
-      "effects": [],
-      "flags": {},
-      "folder": null,
-      "sort": 1100000,
-      "ownership": {
-        "default": 0
-      },
-      "_stats": {
-        "coreVersion": "13.351",
-        "systemId": "mothership-fr",
-        "systemVersion": "1.8.21"
-      },
-      "_key": "!actors.items!hwckqpxPgiXrNa8M.649k5aLL4LcizFsF"
+      "_key": "!actors.items!hwckqpxPgiXrNa8M.1nw9NtRyk3BOPqFB"
     }
   ],
   "effects": [],
