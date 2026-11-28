@@ -132,9 +132,10 @@
   position: fixed; inset: 0; z-index: 1001; display: flex; align-items: center; justify-content: center; cursor: zoom-out;
   background: rgba(2, 4, 3, .9);
 }
-#mm-lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0; cursor: default; }
+#mm-lightbox figure { margin: 0; padding: 0; width: auto; max-width: 88vw; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0; cursor: default; }
+#mm-lightbox .hint { position: absolute; top: 14px; right: 18px; font: 600 11px "MM IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #3f6f67; pointer-events: none; }
 #mm-lightbox img {
-  display: block; max-width: 88vw; max-height: 82vh; object-fit: contain; border: 1px solid #11403a; cursor: zoom-out;
+  display: block; max-width: 88vw; max-height: calc(100vh - 120px); width: auto; height: auto; object-fit: contain; border: 1px solid #11403a; cursor: zoom-out;
   box-shadow: 0 0 24px rgba(16, 240, 200, .25), 0 30px 80px rgba(0, 0, 0, .8);
 }
 #mm-lightbox figcaption {

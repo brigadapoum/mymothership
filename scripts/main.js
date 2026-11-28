@@ -8,6 +8,7 @@ import { registerStartScreen } from "./start-screen.js";
 import { registerPelican } from "./pelican.js";
 import { registerPuppets } from "./puppet.js";
 import { registerHover } from "./hover.js";
+import { registerScreen } from "./screen.js";
 
 // Экран начала «Восходящего потока» — свои хуки init/ready, поэтому регистрируется сразу при загрузке.
 registerStartScreen();
@@ -16,6 +17,8 @@ registerPelican();
 registerPuppets();
 // Крупный портрет при наведении на токен.
 registerHover();
+// Ширма смотрителя — сцена в навигации, видна только смотрителю.
+registerScreen();
 
 const MODULE_ID = "mymothership";
 const SYSTEM_ID = "mothership-fr";

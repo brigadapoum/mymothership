@@ -12,6 +12,7 @@ import { STAGE, fitStage } from "./start-logic.js";
 import { freeArea, ensureAllCrew } from "./start-screen.js";
 import { puppetSrc } from "./puppet.js";
 import { CABLES_SVG } from "./ship-cables.js";
+import { ensureScreen, screenScene } from "./screen.js";
 
 const MODULE_ID = "mymothership";
 const SYSTEM_ID = "mothership-fr";
@@ -237,18 +238,27 @@ function openLightbox(i, src, caption) {
   lb.id = "mm-lightbox";
   lb.setAttribute("role", "dialog");
   lb.setAttribute("aria-label", caption || `Канал ${i + 1}`);
-  lb.innerHTML = `<figure><img src="${esc(src)}" alt="${esc(caption || `Канал ${i + 1}`)}"><figcaption><span class="ch">Канал ${i + 1}</span><span class="t">${esc(caption)}</span>
+  lb.innerHTML = `<div class="hint">клик вокруг — закрыть · Esc</div><figure><img src="${esc(src)}" alt="${esc(caption || `Канал ${i + 1}`)}"><figcaption><span class="ch">Канал ${i + 1}</span><span class="t">${esc(caption)}</span>
     ${game.user.isGM ? `<button type="button" data-lb="share">Показать всем</button>` : ""}<button type="button" data-lb="close" aria-label="Закрыть">×</button></figcaption></figure>`;
+  // Закрыть: клик в любом месте вокруг арта или по самому арту (по нажатию — не зависит от того,
+  // что Foundry делает с click), Esc, ×. Подпись с кнопками — не закрывает.
+  lb.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target.closest("figcaption")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    closeLightbox();
+  }, true);
   lb.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-lb]");
-    if (b?.dataset.lb === "share") {
-      e.stopPropagation();
+    if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.lb === "share") {
       await canvas.scene?.setFlag(MODULE_ID, "show", { i, src, caption, t: Date.now() });
       b.textContent = "Показано";
       b.disabled = true;
       return;
     }
-    if (b || e.target === lb || e.target.tagName === "IMG") closeLightbox();
+    closeLightbox();
   });
   document.addEventListener("keydown", onLbKey, true);
   document.body.appendChild(lb);
@@ -295,6 +305,7 @@ function adminClass() {
         create: async function () { const s = await createShip(); await s?.view(); this.render(); },
         view: function () { shipScene()?.view(); },
         activate: async function () { await shipScene()?.activate(); this.render(); },
+        screen: async function () { const s = await ensureScreen(); await s?.view(); this.render(); },
         cleanup: async function () {
           const n = await deleteOld();
           if (n) ui.notifications.info(`Удалено сцен: ${n}.`);
@@ -313,6 +324,9 @@ function adminClass() {
           : `<button type="button" data-action="create">Создать сцену корабля</button>`}</p>
         <h3>Каналы</h3>
         <p>Справа два канала для арта. «+ Вывести арт» или «Арт» — выбрать картинку (файловый браузер Foundry), «Кадр» — по центру / верх / низ / целиком, «×» — убрать, клик по подписи — изменить. Клик по арту — крупно (там же «Показать игрокам»). Пустой канал игроки видят как «НЕТ СИГНАЛА».</p>
+        <h3>Ширма смотрителя</h3>
+        <p>Сцена «Ширма смотрителя» в навигации — четыре листа ширмы Mothership 1e; видна только вам. ${screenScene() ? "Есть." : "Сейчас её нет."}</p>
+        <p class="mm-sa-row"><button type="button" data-action="screen">${screenScene() ? "Открыть ширму" : "Вернуть ширму"}</button></p>
         <h3>Марионетки</h3>
         <p>Правый клик по токену экипажа → кнопка с пауком: токен становится марионеткой и обратно. У Теда марионетки нет.</p>
         ${old ? `<h3>Старые сцены</h3><p>От версий 0.5.x осталось ${old} сцен(ы): старый план и сцены отсеков. Они больше не нужны.</p><p class="mm-sa-row"><button type="button" data-action="cleanup">Удалить их</button></p>` : ""}

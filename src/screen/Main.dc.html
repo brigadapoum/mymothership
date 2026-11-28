@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ширма Mothership — броски и стресс</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans+Condensed:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4A4F55;margin:0}
+.h{font-weight:700;font-size:19px;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1.1}
+.p{margin:0;font-size:13.5px;line-height:1.38}
+.box{border:1.5px solid #16181A;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.row{display:flex;gap:10px;align-items:baseline}
+.k{font-family:'IBM Plex Mono',monospace;font-weight:600;color:#C2410C;flex:0 0 auto}
+.big{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;color:#C2410C;line-height:1}
+ul.l{margin:0;padding-left:16px;font-size:13.5px;line-height:1.38}
+ul.l li{margin:0 0 3px}
+</style>
+</helmet>
+<div style="width:1123px;height:794px;box-sizing:border-box;padding:36px 40px 28px;background:#FBFAF7;color:#16181A;font-family:'IBM Plex Sans Condensed',sans-serif;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #16181A;padding-bottom:8px">
+<div style="display:flex;align-items:baseline;gap:14px">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;background:#16181A;color:#FBFAF7;padding:3px 8px">01 / 04</span>
+<h1 style="margin:0;font-size:34px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1">Броски и стресс</h1>
+</div>
+<p class="lbl">Ширма смотрителя · Mothership 1e</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0">
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="box" style="border-width:2.5px">
+<p class="lbl">Главный бросок</p>
+<div style="display:flex;align-items:center;gap:12px">
+<span class="big">к100</span>
+<span style="font-size:22px;font-weight:700">&lt;</span>
+<span style="font-size:17px;font-weight:600;line-height:1.15">характеристика<br>или испытание</span>
+</div>
+<p class="p">Выбросил <b>строго меньше</b> цели: успех. Иначе провал и <b>+1 стресс</b>.</p>
+</div>
+<div class="box">
+<h2 class="h">Модификаторы</h2>
+<div class="row"><span class="k">90–99</span><span class="p">всегда провал</span></div>
+<div class="row"><span class="k">11, 66…</span><span class="p">дубль = <b>крит</b>. Крит-провал: что-то очень плохое и <b>проверка паники</b></span></div>
+<div class="row"><span class="k">00 / 99</span><span class="p">00 всегда крит-успех, 99 всегда крит-провал</span></div>
+<div class="row"><span class="k">[+] [−]</span><span class="p">бросить дважды: [+] берёт лучший, [−] худший. Работает на любой бросок, урон и панику тоже</span></div>
+<div class="row"><span class="k">+10/15/20</span><span class="p">навык знатока / эксперта / мастера прибавляется к цели <b>до</b> броска</span></div>
+</div>
+<div class="box" style="background:#EFEBE2;border-color:#EFEBE2">
+<p class="lbl">Пример</p>
+<p class="p">Сила 35 + промоборудование 10 → нужно меньше 45. Монтировка даёт [+]: бросает 66 и 43, берёт 43. Успех.</p>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="box">
+<h2 class="h">Что бросать</h2>
+<div class="row"><span class="k" style="width:96px">Проверка</span><span class="p">персонаж <b>действует</b>, а ошибка стоит дорого</span></div>
+<div class="row"><span class="k" style="width:96px">Испытание</span><span class="p">персонаж <b>сопротивляется</b> опасности или травме</span></div>
+<div class="row"><span class="k" style="width:96px">Без броска</span><span class="p">всё остальное. Обыск: «где ищете и что?» Чем больше вопросов, тем реже бросают</span></div>
+</div>
+<div class="box">
+<p class="lbl">Характеристики · 2к10+25</p>
+<div class="row"><span class="k" style="width:96px">Сила</span><span class="p">держать шлюз, тащить, лезть, толкать</span></div>
+<div class="row"><span class="k" style="width:96px">Скорость</span><span class="p">успеть, обогнать, убежать</span></div>
+<div class="row"><span class="k" style="width:96px">Интеллект</span><span class="p">знания под давлением, починить, решить</span></div>
+<div class="row"><span class="k" style="width:96px">Бой</span><span class="p">драться за жизнь, стрелять</span></div>
+</div>
+<div class="box">
+<p class="lbl">Испытания · 2к10+10</p>
+<div class="row"><span class="k" style="width:96px">Рассудок</span><span class="p">логика, иллюзии, мимикрия, найти смысл в хаосе</span></div>
+<div class="row"><span class="k" style="width:96px">Страх</span><span class="p">ужас, одиночество, отчаяние</span></div>
+<div class="row"><span class="k" style="width:96px">Тело</span><span class="p">рефлексы, голод, болезни, паразиты</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="box" style="border-width:2.5px">
+<h2 class="h">Стресс</h2>
+<div style="display:flex;align-items:center;gap:12px">
+<span class="big">2</span><span class="p">минимум (стартовый)</span>
+<span class="big" style="margin-left:auto">20</span><span class="p">максимум</span>
+</div>
+<ul class="l">
+<li><b>+1</b> за каждую проваленную проверку или испытание</li>
+<li>Некоторые места и твари дают стресс сами</li>
+<li>Сам по себе ничего не делает, но <b>чем он выше, тем легче паника</b></li>
+<li>Сверх 20: на это число падает подходящая характеристика или испытание</li>
+</ul>
+</div>
+<div class="box">
+<h2 class="h">Отдых</h2>
+<p class="p">Безопасное место. <b>Испытание отдыха</b> по худшему испытанию.</p>
+<div class="row"><span class="k" style="width:64px">Успех</span><span class="p">стресс минус цифра единиц (24 → −4)</span></div>
+<div class="row"><span class="k" style="width:64px">Провал</span><span class="p">+1 стресс</span></div>
+<p class="p">[+] за досуг: выпивка, вещества, молитва, близость. [−] в опасном месте. В криосне стресс не снимается.</p>
+</div>
+<div class="box">
+<h2 class="h">Лечение</h2>
+<p class="p">Раз в день, 6+ часов отдыха: <b>испытание тела</b>. При успехе здоровье полностью. Раны и состояния лечатся только медициной.</p>
+</div>
+</div>
+
+</div>
+
+<p class="lbl" style="font-size:10px">Источник: Mothership 1e, книга игрока, фанатский перевод mothershiprpg.ru · Tuesday Knight Games</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

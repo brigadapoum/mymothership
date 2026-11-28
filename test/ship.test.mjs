@@ -105,3 +105,15 @@ test("весь арт кликается: кнопка «крупно» во в�
   const css = fs.readFileSync(path.join(root, "styles", "ship.css"), "utf8");
   assert.ok(/\.mm-sh-win \.mm-sh-zoom \{[^}]*height: 100% !important/.test(css));
 });
+
+test("ширма смотрителя: картинка на месте, сцена только смотрителю", async () => {
+  const js = fs.readFileSync(path.join(root, "scripts", "screen.js"), "utf8");
+  assert.ok(js.includes("DOCUMENT_OWNERSHIP_LEVELS.NONE") && js.includes("navigation: true"));
+  assert.ok(fs.statSync(path.join(root, "assets", "vp", "screen", "shirma.webp")).size > 200000);
+  for (const n of ["Main", "Panika", "Boj", "Ekipazh"]) assert.ok(fs.existsSync(path.join(root, "src", "screen", `${n}.dc.html`)));
+});
+
+test("арт крупно закрывается кликом вокруг", () => {
+  const js = fs.readFileSync(path.join(root, "scripts", "pelican.js"), "utf8");
+  assert.ok(js.includes('lb.addEventListener("pointerdown"') && js.includes('closest("figcaption")'));
+});

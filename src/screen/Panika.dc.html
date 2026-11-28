@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ширма Mothership — паника</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans+Condensed:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4A4F55;margin:0}
+.h{font-weight:700;font-size:19px;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1.1}
+.p{margin:0;font-size:13.5px;line-height:1.38}
+.box{border:1.5px solid #16181A;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.big{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;color:#C2410C;line-height:1}
+ul.l{margin:0;padding-left:16px;font-size:13.5px;line-height:1.38}
+ul.l li{margin:0 0 3px}
+.pr{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid #C9C4B8}
+.n{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;color:#C2410C;width:24px;flex:0 0 auto;text-align:right}
+.pt{margin:0;font-size:13px;line-height:1.32}
+.pt b{text-transform:uppercase;letter-spacing:.02em}
+.st{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:#FBFAF7;background:#16181A;padding:0 4px;margin-left:4px}
+</style>
+</helmet>
+<div style="width:1123px;height:794px;box-sizing:border-box;padding:36px 40px 28px;background:#FBFAF7;color:#16181A;font-family:'IBM Plex Sans Condensed',sans-serif;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #16181A;padding-bottom:8px">
+<div style="display:flex;align-items:baseline;gap:14px">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;background:#16181A;color:#FBFAF7;padding:3px 8px">02 / 04</span>
+<h1 style="margin:0;font-size:34px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1">Паника</h1>
+</div>
+<p class="lbl">Ширма смотрителя · Mothership 1e</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0">
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="box" style="border-width:2.5px">
+<p class="lbl">Проверка паники</p>
+<div style="display:flex;align-items:center;gap:12px">
+<span class="big">к20</span>
+<span style="font-size:22px;font-weight:700">&gt;</span>
+<span style="font-size:17px;font-weight:600">текущий стресс</span>
+</div>
+<p class="p">Выше стресса: держишься. <b>Меньше или равно</b>: бросок к20 по таблице справа.</p>
+<p class="p" style="color:#4A4F55">Внимание: здесь бросают <b>выше</b>, а не ниже.</p>
+</div>
+<div class="box">
+<h2 class="h">Когда звать</h2>
+<ul class="l">
+<li><b>Всегда</b> после критического провала</li>
+<li>Первая встреча со странной и жуткой тварью</li>
+<li>На глазах погиб член экипажа</li>
+<li>Паникуют больше одного члена экипажа</li>
+<li>Крит-провал корабля: панику бросают все на борту</li>
+<li>Надежды нет, смерть неизбежна</li>
+<li>Когда игрок сам считает, что пора</li>
+</ul>
+</div>
+<div class="box">
+<h2 class="h">Состояния <span class="st">С</span></h2>
+<p class="p">Эффекты с меткой <span class="st">С</span> остаются, пока их не вылечат.</p>
+<p class="p">Перед игрой пройдитесь по таблице вместе и уберите то, что не подходит столу.</p>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column">
+<div class="pr" style="border-top:2.5px solid #16181A"><span class="n">1</span><p class="pt"><b>Выброс адреналина.</b> [+] на все броски 2к10 минут, −к5 стресса</p></div>
+<div class="pr"><span class="n">2</span><p class="pt"><b>Нервный.</b> +1 стресс</p></div>
+<div class="pr"><span class="n">3</span><p class="pt"><b>Дёрганый.</b> +1 стресс, все на ближней +2 стресса</p></div>
+<div class="pr"><span class="n">4</span><p class="pt"><b>Подавленный.</b> [−] на всё к10 минут, мин. стресс +1</p></div>
+<div class="pr"><span class="n">5</span><p class="pt"><b>Трусость</b><span class="st">С</span> Перед боем испытание страха, иначе бежишь</p></div>
+<div class="pr"><span class="n">6</span><p class="pt"><b>Напуганный</b><span class="st">С</span> При встрече с тем, что напугало: испытание страха [−] или +к5 стресса</p></div>
+<div class="pr"><span class="n">7</span><p class="pt"><b>Кошмары</b><span class="st">С</span> [−] на испытания отдыха</p></div>
+<div class="pr"><span class="n">8</span><p class="pt"><b>Не уверен в себе</b><span class="st">С</span> Теряет бонус одного навыка</p></div>
+<div class="pr"><span class="n">9</span><p class="pt"><b>Отчаялся</b><span class="st">С</span> Кто-то рядом провалил бросок: +1 стресс</p></div>
+<div class="pr"><span class="n">10</span><p class="pt"><b>Обречённый</b><span class="st">С</span> Все крит-успехи становятся крит-провалами</p></div>
+</div>
+
+<div style="display:flex;flex-direction:column">
+<div class="pr" style="border-top:2.5px solid #16181A"><span class="n">11</span><p class="pt"><b>Подозрительный.</b> Неделю: кто-то (вновь) присоединяется к команде — испытание страха или +1 стресс</p></div>
+<div class="pr"><span class="n">12</span><p class="pt"><b>Одержимый</b><span class="st">С</span> Нечто приходит во сне и на краю зрения. Скоро потребует своего</p></div>
+<div class="pr"><span class="n">13</span><p class="pt"><b>Жажда смерти.</b> 24 часа: чужак или враг — испытание рассудка, иначе атакуешь</p></div>
+<div class="pr"><span class="n">14</span><p class="pt"><b>Пророческое видение.</b> Галлюцинация о грядущем ужасе, мин. стресс +2</p></div>
+<div class="pr"><span class="n">15</span><p class="pt"><b>Ступор.</b> Не двигается и молчит 2к10 минут, −к10 стресса</p></div>
+<div class="pr"><span class="n">16</span><p class="pt"><b>Ярость.</b> [+] на урон к10 часов, вся команда +1 стресс</p></div>
+<div class="pr"><span class="n">17</span><p class="pt"><b>Потеря контроля</b><span class="st">С</span> Проверки паники теперь с [−]</p></div>
+<div class="pr"><span class="n">18</span><p class="pt"><b>Всё очень плохо.</b> Бросить по таблице дважды, мин. стресс +1</p></div>
+<div class="pr"><span class="n">19</span><p class="pt"><b>Сердечный приступ</b> (андроид: короткое замыкание). Макс. ран −1, [−] на всё к10 часов, мин. стресс +1</p></div>
+<div class="pr" style="border-bottom:1px solid #C9C4B8"><span class="n">20</span><p class="pt"><b>Ушёл на покой.</b> Новый персонаж</p></div>
+</div>
+
+</div>
+
+<p class="lbl" style="font-size:10px">Источник: Mothership 1e, книга игрока, фанатский перевод mothershiprpg.ru · Tuesday Knight Games</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

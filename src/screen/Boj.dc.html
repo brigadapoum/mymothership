@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ширма Mothership — бой, раны, смерть</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans+Condensed:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4A4F55;margin:0}
+.h{font-weight:700;font-size:19px;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1.1}
+.p{margin:0;font-size:13.5px;line-height:1.36}
+.box{border:1.5px solid #16181A;padding:11px 14px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:10px;align-items:baseline}
+.k{font-family:'IBM Plex Mono',monospace;font-weight:600;color:#C2410C;flex:0 0 auto}
+.step{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;color:#FBFAF7;background:#C2410C;width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pr{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-top:1px solid #C9C4B8}
+</style>
+</helmet>
+<div style="width:1123px;height:794px;box-sizing:border-box;padding:36px 40px 28px;background:#FBFAF7;color:#16181A;font-family:'IBM Plex Sans Condensed',sans-serif;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #16181A;padding-bottom:8px">
+<div style="display:flex;align-items:baseline;gap:14px">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;background:#16181A;color:#FBFAF7;padding:3px 8px">03 / 04</span>
+<h1 style="margin:0;font-size:34px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1">Бой, раны, смерть</h1>
+</div>
+<p class="lbl">Ширма смотрителя · Mothership 1e</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0">
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="box" style="border-width:2.5px">
+<h2 class="h">Раунд · ~10 секунд</h2>
+<div class="row"><span class="step">1</span><span class="p">Смотритель описывает, <b>что случится, если никто не вмешается</b></span></div>
+<div class="row"><span class="step">2</span><span class="p">Игроки задают вопросы и заявляют действия</span></div>
+<div class="row"><span class="step">3</span><span class="p">Всё разрешается <b>одновременно</b>: смотритель называет проверки и испытания</span></div>
+<div class="row"><span class="step">4</span><span class="p">Бросают урон и раны</span></div>
+<div class="row"><span class="step">5</span><span class="p">Новая ситуация, следующий раунд</span></div>
+</div>
+<div class="box">
+<h2 class="h">За раунд</h2>
+<p class="p">Сдвинуться на <b>ближнюю</b> дистанцию и сделать <b>одно действие</b>. Или только бежать: до <b>дальней</b>.</p>
+<p class="p" style="color:#4A4F55">Атаковать, перевязать, перезарядить, открыть шлюз, сесть за терминал, бросить предмет, вести транспорт…</p>
+</div>
+<div class="box">
+<h2 class="h">Неожиданность</h2>
+<p class="p">Застали врасплох: <b>испытание страха</b>. Провалившие стоят в оцепенении.</p>
+<p class="p">Нужен строгий порядок? Все бросают <b>скорость</b>: успех ходит до врагов, провал после.</p>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="box" style="border-width:2.5px">
+<h2 class="h">Атака</h2>
+<p class="p"><b>Проверка боя.</b> Успех: бросить урон оружия и вычесть из здоровья цели. Провал: ситуация ухудшается, +1 стресс.</p>
+</div>
+<div class="box">
+<h2 class="h">Броня · ПБ</h2>
+<p class="p">Урон <b>меньше</b> ПБ не проходит. Урон <b>равен или больше</b>: броня разрушена, остаток урона проходит. Бронебойное (ББ) оружие броню игнорирует.</p>
+</div>
+<div class="box">
+<h2 class="h">Укрытие</h2>
+<div class="row"><span class="k" style="width:44px">ПБ 5</span><span class="p">незначительное: мебель, деревянная дверь, щит</span></div>
+<div class="row"><span class="k" style="width:44px">ПБ 10</span><span class="p">лёгкое: переборка, металлическая мебель</span></div>
+<div class="row"><span class="k" style="width:44px">ПБ 20</span><span class="p">надёжное: дверь шлюза, колонна, корабль</span></div>
+<p class="p" style="color:#4A4F55">Обычно спасает только от выстрелов. Ломается, как броня.</p>
+</div>
+<div class="box">
+<h2 class="h">Дистанции</h2>
+<div class="row"><span class="k" style="width:78px">Вплотную</span><span class="p">кулаки, когти, аптечка, терминал</span></div>
+<div class="row"><span class="k" style="width:78px">Ближняя</span><span class="p">добежать за секунды, добросить</span></div>
+<div class="row"><span class="k" style="width:78px">Дальняя</span><span class="p">раунд бега и больше, бьют винтовки</span></div>
+<div class="row"><span class="k" style="width:78px">Макс.</span><span class="p">только смарт-винтовка и подобное</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="box" style="border-width:2.5px">
+<h2 class="h">Урон и раны</h2>
+<p class="p">Урон снимает <b>здоровье</b>. На нуле: <b>рана</b>, к10 по таблице ран нужного типа, затем здоровье снова полное минус остаток урона.</p>
+<p class="lbl" style="margin-top:2px">Типы: тупые · кровотечение · огнестрел · огонь и взрыв · обширные</p>
+<div>
+<div class="pr"><span class="k" style="width:40px">0</span><span class="p"><b>Поверхностная</b>: мелкая неприятность</span></div>
+<div class="pr"><span class="k" style="width:40px">1–4</span><span class="p"><b>Лёгкая</b>: помеха, переломы, кровь</span></div>
+<div class="pr"><span class="k" style="width:40px">5–6</span><span class="p"><b>Средняя</b>: надолго, нужен медик</span></div>
+<div class="pr"><span class="k" style="width:40px">7–8</span><span class="p"><b>Тяжёлая</b>: испытание смерти через к10 раундов</span></div>
+<div class="pr" style="border-bottom:1px solid #C9C4B8"><span class="k" style="width:40px">9</span><span class="p"><b>Смертельная</b>: испытание смерти сразу</span></div>
+</div>
+<p class="p"><b>Кровотечение +N</b>: −N здоровья каждый раунд, пока не остановят. Складывается.</p>
+</div>
+<div class="box" style="border-width:2.5px">
+<h2 class="h">Испытание смерти · к10</h2>
+<p class="p">Последняя рана или смертельный результат.</p>
+<div>
+<div class="pr"><span class="k" style="width:40px">0</span><span class="p">Без сознания 2к10 минут, макс. здоровье −к5</span></div>
+<div class="pr"><span class="k" style="width:40px">1–2</span><span class="p">Умирает: без помощи через к5 раундов</span></div>
+<div class="pr"><span class="k" style="width:40px">3–4</span><span class="p">Кома: спасут только крайние меры</span></div>
+<div class="pr" style="border-bottom:1px solid #C9C4B8"><span class="k" style="width:40px">5–9</span><span class="p"><b>Мёртв.</b> Новый персонаж</span></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<p class="lbl" style="font-size:10px">Источник: Mothership 1e, книга игрока, фанатский перевод mothershiprpg.ru · Tuesday Knight Games</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1123,"height":794}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
