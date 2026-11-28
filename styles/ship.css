@@ -74,7 +74,19 @@
 #mm-ship .mm-sh-win img.fit-contain { object-fit: contain; }
 #mm-ship .mm-sh-win .tint { position: absolute; inset: 0; pointer-events: none; background: rgba(16, 240, 200, .08); mix-blend-mode: screen; }
 #mm-ship .mm-sh-win .scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, .65) 100%); }
-#mm-ship .mm-sh-zoom { position: absolute; inset: 0; padding: 0; border: 0; background: transparent; cursor: zoom-in; pointer-events: auto; }
+/* весь арт — одна кнопка «крупно». Foundry задаёт кнопкам высоту — здесь она во весь канал. */
+#mm-ship .mm-sh-win .mm-sh-zoom {
+  position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; min-height: 0; max-height: none;
+  padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; cursor: zoom-in; pointer-events: auto;
+}
+#mm-ship .mm-sh-win .mm-sh-zoom::after {
+  content: "⤢ крупно"; position: absolute; right: 10px; bottom: 10px; padding: 3px 8px;
+  font: 600 11px var(--sh-mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--sh-neon); background: rgba(6, 14, 13, .85); border: 1px solid var(--sh-line2);
+  opacity: 0; transition: opacity .12s;
+}
+#mm-ship .mm-sh-win .mm-sh-zoom:hover::after, #mm-ship .mm-sh-win .mm-sh-zoom:focus-visible::after { opacity: 1; }
+#mm-ship .mm-sh-win:hover img.art { filter: saturate(.95) contrast(1.08) brightness(1.02); }
 #mm-ship .mm-sh-nosig {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   background: repeating-linear-gradient(97deg, rgba(16, 240, 200, .06) 0 2px, transparent 2px 7px), repeating-linear-gradient(3deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 4px), #050a09;

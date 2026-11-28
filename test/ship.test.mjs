@@ -100,3 +100,8 @@ test("арт крупно — своё окно, смотритель может
   const js = fs.readFileSync(path.join(root, "scripts", "pelican.js"), "utf8");
   assert.ok(js.includes("openLightbox(") && js.includes('data-lb="share"') && js.includes('"show"'));
 });
+
+test("весь арт кликается: кнопка «крупно» во весь канал", () => {
+  const css = fs.readFileSync(path.join(root, "styles", "ship.css"), "utf8");
+  assert.ok(/\.mm-sh-win \.mm-sh-zoom \{[^}]*height: 100% !important/.test(css));
+});
