@@ -120,12 +120,18 @@
 #mm-hover.on { display: block; animation: mm-hover-in .12s ease-out; }
 @keyframes mm-hover-in { from { opacity: 0; } to { opacity: 1; } }
 #mm-hover img { display: block; height: 100%; width: auto; max-width: 40vw; object-fit: contain; border: 0; }
-#mm-hover span {
-  position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 6px 10px; background: rgba(5, 12, 11, .88);
-  color: #d6efe9; font: 600 13px "MM IBM Plex Mono", Consolas, monospace; letter-spacing: .14em; text-transform: uppercase;
-  border-top: 1px solid #11403a;
+#mm-hover .mm-hover-cap {
+  position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 7px 10px 8px; background: rgba(5, 12, 11, .88);
+  border-top: 1px solid #11403a; display: flex; flex-direction: column; gap: 3px;
 }
-#mm-hover span:empty { display: none; }
+#mm-hover .mm-hover-cap b {
+  color: #d6efe9; font: 600 13px "MM IBM Plex Mono", Consolas, monospace; letter-spacing: .14em; text-transform: uppercase;
+}
+#mm-hover .mm-hover-cap i {
+  color: #10f0c8; font: 400 11px "MM IBM Plex Mono", Consolas, monospace; font-style: normal; letter-spacing: .12em; text-transform: uppercase;
+}
+#mm-hover .mm-hover-cap b:empty, #mm-hover .mm-hover-cap i:empty { display: none; }
+#mm-hover .mm-hover-cap:has(b:empty):has(i:empty) { display: none; }
 
 /* ---------- арт крупно (клик по арту в канале) ---------- */
 #mm-lightbox {

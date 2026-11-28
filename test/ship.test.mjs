@@ -117,3 +117,15 @@ test("арт крупно закрывается кликом вокруг", () 
   const js = fs.readFileSync(path.join(root, "scripts", "pelican.js"), "utf8");
   assert.ok(js.includes('lb.addEventListener("pointerdown"') && js.includes('closest("figcaption")'));
 });
+
+test("портрет при наведении: чей токен — для подписи с должностью", async () => {
+  const { crewSlug, captionFor } = await import("../scripts/hover.js");
+  assert.equal(crewSlug({ actorFlag: "tanabe" }), "tanabe");
+  assert.equal(crewSlug({ tokenSrc: "modules/mymothership/assets/vp/tokens/puppet/tanabe.webp" }), "tanabe");
+  assert.equal(crewSlug({ tokenSrc: "modules/mymothership/assets/vp/tokens/ted.webp" }), "ted");
+  assert.equal(crewSlug({ tokenSrc: "tokens/goblin.png", actorImg: "icons/svg/mystery-man.svg" }), null);
+  assert.deepEqual(captionFor("Йоко Танабэ", "Химик-аналитик"), { name: "Йоко Танабэ", job: "Химик-аналитик" });
+  const crew = JSON.parse(fs.readFileSync(path.join(root, "assets", "vp", "crew.json"), "utf8")).crew;
+  assert.equal(crew.length, 12);
+  for (const c of crew) assert.ok(c.job, c.slug);
+});
