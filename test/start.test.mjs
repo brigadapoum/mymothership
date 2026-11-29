@@ -106,3 +106,14 @@ test("листы экипажа: заметки пусты, у каждого е
     assert.ok(!/Связи|Тайна/.test(a.system.biography), `${c.slug}: в биографии старые разделы`);
   }
 });
+
+test("биографии и карточки галереи — без спойлеров сюжета", () => {
+  const dir = path.join(root, "src", "packs", "vp-crew");
+  const bad = /твар|жреб|двигател|марионет|кормлен|кладк/i;
+  for (const c of crewData.crew) {
+    const a = JSON.parse(fs.readFileSync(path.join(dir, `${c.slug}.json`), "utf8"));
+    const bio = a.system.biography.replace("двигатель, раструб", "");
+    assert.ok(!bad.test(bio), `${c.slug}: спойлер в биографии`);
+    assert.ok(!bad.test(c.preview ?? ""), `${c.slug}: спойлер в карточке галереи`);
+  }
+});
