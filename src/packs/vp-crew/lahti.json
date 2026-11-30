@@ -4,7 +4,7 @@
   "name": "Микко Лахти",
   "type": "character",
   "img": "modules/mymothership/assets/vp/portraits/lahti.webp",
-  "folder": "YNiGIgtnA7hGSgot",
+  "folder": "aqUVoIqfTxtTJ1UM",
   "sort": 600000,
   "system": {
     "health": {
@@ -440,8 +440,9 @@
   "flags": {
     "mymothership": {
       "crew": "lahti",
-      "pregen": true,
-      "recommended": false
+      "pregen": false,
+      "recommended": false,
+      "reserve": true
     }
   },
   "_stats": {

@@ -137,7 +137,7 @@ CREW = [
          breaks="если из-за её подписи кто-то погибнет у капсулы.",
          if_player="центральная фигура плана «зарядить капсулу».",
          if_npc="ведёт ремонт, к ней приходят за советом, а её тайна может всплыть в самый неподходящий момент.",
-         ties=["<strong>Карим</strong> — почти ровесник, она его прямой начальник: гоняет жёстко, но прикрывает.",
+         ties=["<strong>Сэм</strong> — её второй механик: гоняет жёстко, но прикрывает.",
                "<strong>Капитан Ферро</strong> держит её на крючке испытательного срока: акт о капсулах подписан под его нажимом."],
          skills=[("Промышленное оборудование", "T"), ("Невесомость", "T"), ("Умелые руки", "T"), ("Ремонт", "E")],
          gear=[armor(*VACCSUIT, speed="[-]", oxygen=12, cost=10000),
@@ -450,6 +450,25 @@ SPOILER_FREE = {
 for _slug, _fields in SPOILER_FREE.items():
     EDITS.setdefault(_slug, {}).update(_fields)
 
+# Экипаж 8 (решение автора 2026-11-30, после первого теста: людей было слишком много).
+# Микко, Карим, Йоко и Тео — в папку «Запас»: на экран начала и в сцену корабля не попадают.
+# Пилотирование Микко — Рут; лаборатория проб Йоко — Ханне; Сэм — второй механик под Лолой.
+RESERVE = ("lahti", "haddad", "tanabe", "holm")
+CREW8 = {
+    "okafor": dict(job="Старпом и пилот", where="мостик, за штурвалом.",
+                   use="единственный пилот на борту: удержит танкер в любом потоке. Расчёт топлива и высоты, регламенты Компании наизусть.",
+                   skills=[("Промышленное оборудование", "T"), ("Невесомость", "T"), ("Математика", "T"), ("Пилотирование", "E")]),
+    "otieno": dict(folder="four", job="Врач и химик-аналитик", tagline="Режет, шьёт и меряет газ.", where="лаборатория проб.",
+                   look="кудри, шрамы на щеке, закатанные рукава, следы старых ожогов на руках, лабораторный халат поверх медкостюма, флаконы проб на поясе, в кармане фляжка.",
+                   thinks="скальпель и микроскоп.",
+                   use="медицина и хирургия; ведёт лабораторию проб — знает, что в цистернах и чем дышит улов.",
+                   skills=[("Зоология", "T"), ("Химия", "T"), ("Патология", "E"), ("Хирургия", "M")]),
+}
+for _slug in RESERVE:
+    CREW8[_slug] = dict(folder="reserve")
+for _slug, _fields in CREW8.items():
+    EDITS.setdefault(_slug, {}).update(_fields)
+
 # Снаряжение: что убрать и что переименовать (по имени предмета).
 GEAR_DROP = {
     "oke": {"Тубус с бумажными картами", "Бинокль"},
@@ -464,6 +483,11 @@ GEAR_RENAME = {
     "kruger": {"Нашивка: «Я сторож брату своему»": "Нашивка: «ВЕЛИКИЙ УРАВНИТЕЛЬ»"},
     "ted": {"Бейдж «Hi, I'm here to help»": "Бейдж «Я ТУТ ЧТОБЫ ПОМОЧЬ»"},
 }
+GEAR_ADD = {
+    "okafor": [item("Лётные очки", "infrared_goggles")],
+    "otieno": [item("Комплект для сбора образцов", "sample_collection_kit"),
+               item("Флаконы проб на поясе", "vial_of_acid")],
+}
 # Лабораторный халат — не скафандр: как униформа, ПБ 1, без кислорода.
 LAB_COAT = dict(armor("Лабораторный халат", "standard_crew_attire", 1, "Безупречно чистый лабораторный халат. ПБ 1.", cost=100))
 
@@ -471,25 +495,23 @@ LAB_COAT = dict(armor("Лабораторный халат", "standard_crew_atti
 RELATIONS = {
     "ferro": ([], ["<strong>Рут</strong> — копает под него и метит в его кресло."]),
     "okafor": ([], ["<strong>Капитан Ферро</strong> — его промахи — её шанс на капитанское кресло."]),
-    "kovalchik": (["<strong>Карим</strong> — её ремонтник: гоняет жёстко, но прикрывает."],
+    "kovalchik": (["<strong>Сэм Варго</strong> — её второй механик: гоняет жёстко, но прикрывает."],
                   ["<strong>Капитан Ферро</strong> — держит её на крючке испытательного срока."]),
-    "oke": (["<strong>Тео</strong> — единственный, кто дослушивает его байки до конца; пьют вместе на камбузе.",
-             "<strong>Микко</strong> — пилот, с которым они работают в паре."],
+    "oke": (["<strong>Рут</strong> — пилот, с которым они работают в паре: штурман читает потоки, она ведёт по ним."],
             ["<strong>Тед</strong> — «Не верьте железке»."]),
     "lahti": (["<strong>Бернард</strong> — верит штурману больше, чем капитану."], []),
     "tanabe": ([], ["<strong>Ханна</strong> — врач, которая вечно лезет в чужие пробы."]),
-    "otieno": ([], ["<strong>Тед</strong> — сторожевой пёс Компании.",
-                    "<strong>Йоко</strong> — компанейская отличница, которая сдаст любого по регламенту."]),
+    "otieno": ([], ["<strong>Тед</strong> — сторожевой пёс Компании."]),
     "haddad": (["<strong>Сэм Варго</strong> — лучший друг.", "<strong>Тео</strong> — опекает его, зовёт «малыш».",
                 "<strong>Лола</strong> — начальница, которая за него горой."], []),
     "holm": (["<strong>Карим</strong> — младший, за которым он присматривает.",
               "<strong>Бернард</strong> — старый собутыльник."],
              ["<strong>Дана</strong> — наёмница, которая охраняет груз, а не людей."]),
-    "kruger": ([], ["<strong>Тео</strong> — отставной вояка, который учит её жить."]),
+    "kruger": (["<strong>Капитан Ферро</strong> — пока он платит, она на его стороне."], []),
     "ted": ([], ["<strong>Ханна</strong> — систематически нарушает регламенты медотсека.",
                  "<strong>Бернард</strong> — распускает слухи о бортовых андроидах."]),
 }
-SAM_RELATIONS = (["<strong>Карим</strong> — лучший друг."], [])
+SAM_RELATIONS = (["<strong>Лола</strong> — начальница: гоняет жёстко, но прикрывает."], [])
 
 
 def relations_html(rel):
@@ -523,7 +545,7 @@ def apply_edits():
                 if g["name"] == "Униформа Компании":
                     g["system"] = {**g["system"], "description": "<p>Униформа Компании. ПБ 1.</p>"}
             gear.append(g)
-        c["gear"] = gear
+        c["gear"] = gear + GEAR_ADD.get(c["slug"], [])
 
 
 apply_edits()
@@ -533,6 +555,7 @@ FOLDERS = {
     "four": ("Рекомендуемая четвёрка", 100000),
     "crew": ("Остальной экипаж", 200000),
     "npc": ("Персонажи смотрителя", 300000),
+    "reserve": ("Запас — убраны после теста", 400000),
 }
 
 
@@ -615,13 +638,14 @@ def actor(c, folder_ids, sort):
         },
         "items": embedded, "effects": [],
         "ownership": {"default": 0},
-        "flags": {"mymothership": {"crew": c["slug"], "pregen": c["folder"] != "npc", "recommended": c["folder"] == "four"}},
+        "flags": {"mymothership": {"crew": c["slug"], "pregen": c["folder"] not in ("npc", "reserve"),
+                                   "recommended": c["folder"] == "four", "reserve": c["folder"] == "reserve"}},
         "_stats": STATS,
     }
 
 
 # --- Сэм Варго: марионетка (погибает в начале; статблок — «02 Идея.md») -----------------------
-SAM = dict(slug="vargo", name="Сэм Варго", age=29, job="Оператор забора")
+SAM = dict(slug="vargo", name="Сэм Варго", age=29, job="Второй механик")
 
 
 def sam_actor(folder_ids, sort):
@@ -643,8 +667,8 @@ def sam_actor(folder_ids, sort):
         "system": {
             "health": {"value": 20, "min": 0, "max": 20, "label": "Здоровье"},
             "hits": {"value": 0, "min": 0, "max": 2, "label": "Раны"},
-            "biography": "<p><em>Оператор забора, 29 лет. Лучший друг Карима; должен денег Тео.</em></p>"
-                         "<p>Оператор забора: работает у пульта отсека улова.</p>" + relations_html(SAM_RELATIONS),
+            "biography": "<p><em>Второй механик, 29 лет.</em></p>"
+                         "<p>Второй механик под началом Лолы: раструб, клапаны, отсек улова.</p>" + relations_html(SAM_RELATIONS),
             "description": "<h3>Марионетка</h3>"
                            "<p>[Бой 50 · Удар 2к10 · Инст 65 · Раны 2(20)]</p>"
                            "<p>Не чувствует боли, не паникует. Парит: нити несут её к любому люку вентиляции. "
@@ -678,9 +702,8 @@ def sam_actor(folder_ids, sort):
 # --- Данные для экрана начала: галерея «Роль» -------------------------------------------------
 # Старшинство на борту — по судовой роли гражданского флота (решение автора 2026-11-22):
 # командный состав, рядовой, потом те, кто на борту, но не в экипаже.
-GALLERY = ["ferro", "okafor", "kovalchik", "oke", "lahti", "tanabe", "otieno",
-           "haddad", "vargo", "holm", "kruger", "ted"]
-COMPANY = {"okafor", "tanabe", "kruger", "ted"}          # подчиняются Компании напрямую
+GALLERY = ["ferro", "okafor", "kovalchik", "oke", "otieno", "vargo", "kruger", "ted"]   # экипаж 8 (2026-11-30)
+COMPANY = {"okafor", "kruger", "ted"}          # подчиняются Компании напрямую
 SHORT = {"ferro": "Аугусто Ферро", "kovalchik": "Лола Ковальчик", "holm": "«Папа» Тео Хольм", "ted": "ТЕНДЕР-4 «Тед»"}
 
 
@@ -692,7 +715,7 @@ def gallery_data():
             out.append({"slug": "vargo", "actorId": uid("actor", "vargo"), "name": SAM["name"], "job": SAM["job"],
                         "cls": "", "age": SAM["age"], "company": False, "npc": True,
                         "portrait": f"{ASSETS}/portraits/vargo.webp",
-                        "preview": "<p><em>Оператор забора.</em> Лучший друг Карима.</p>"})
+                        "preview": "<p><em>Второй механик.</em> Работает под началом Лолы.</p>"})
             continue
         c = by[slug]
         npc = c["folder"] == "npc"
@@ -725,7 +748,7 @@ def main():
     (OUT / "vargo.json").write_text(json.dumps(sam, ensure_ascii=False, indent=2), "utf8")
     data = ROOT / "assets" / "vp" / "crew.json"
     data.write_text(json.dumps({"pack": "mymothership.vp-crew", "crew": gallery_data()}, ensure_ascii=False, indent=2), "utf8")
-    print(f"{len(CREW) + 1} актёров, {len(FOLDERS)} папки → {OUT.relative_to(ROOT)}; галерея → assets/vp/crew.json")
+    print(f"{len(CREW) + 1} актёров (в запасе {len(RESERVE)}), {len(FOLDERS)} папки → {OUT.relative_to(ROOT)}; галерея → assets/vp/crew.json")
 
 
 if __name__ == "__main__":

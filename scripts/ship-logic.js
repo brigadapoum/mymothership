@@ -8,19 +8,16 @@ export const HOLE = { x: 76, y: 134, w: 1248, h: 902 };
 export const SCENE = { w: 4320, h: 3120, padding: 0.25, grid: 80 };
 export const TILE = { dx: 720, dy: 520, w: 2880, h: 2080 };
 
-/** Где кто при ударе: центр фишки в пикселях плитки плана. Сэм — скрыт, марионеткой. */
+/** Где кто при ударе: центр фишки в пикселях плитки плана. Сэм — скрыт, марионеткой.
+ *  Экипаж 8 (2026-11-30): Рут за штурвалом (место Микко), Ханна в лаборатории проб (место Йоко). */
 export const START = [
   { slug: "ferro", x: 460, y: 271 },
-  { slug: "lahti", x: 340, y: 663 },
-  { slug: "okafor", x: 460, y: 721 },
+  { slug: "okafor", x: 340, y: 663 },
   { slug: "oke", x: 760, y: 387 },
-  { slug: "holm", x: 1320, y: 387 },
   { slug: "kruger", x: 2300, y: 402 },
-  { slug: "otieno", x: 820, y: 706 },
-  { slug: "tanabe", x: 1350, y: 648 },
+  { slug: "otieno", x: 1350, y: 648 },
   { slug: "ted", x: 2080, y: 1409 },
   { slug: "kovalchik", x: 2480, y: 634 },
-  { slug: "haddad", x: 1280, y: 61 },
   { slug: "vargo", x: 1600, y: 1699, hidden: true, puppet: true }
 ];
 

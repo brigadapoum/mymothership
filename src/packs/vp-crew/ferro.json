@@ -461,7 +461,8 @@
     "mymothership": {
       "crew": "ferro",
       "pregen": false,
-      "recommended": false
+      "recommended": false,
+      "reserve": false
     }
   },
   "_stats": {

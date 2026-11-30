@@ -17,7 +17,7 @@
       "slug": "okafor",
       "actorId": "iBVjcw4L0CCU0qfD",
       "name": "Рут Окафор",
-      "job": "Старпом",
+      "job": "Старпом и пилот",
       "cls": "Специалист",
       "age": 41,
       "company": true,
@@ -50,76 +50,28 @@
       "preview": "<p><em>Читает облака.</em></p><p><strong>Вид:</strong> седые волосы зачёсаны назад, усы, тёплый воротник; трубка без табака.</p><p><strong>Манера:</strong> рассказывает байки к месту и не к месту.</p><p><strong>О чём думает:</strong> о том инциденте.</p><p><strong>Желание:</strong> чтобы его выслушали.</p>"
     },
     {
-      "slug": "lahti",
-      "actorId": "uCJxbrRMmpKBSmyg",
-      "name": "Микко Лахти",
-      "job": "Пилот",
-      "cls": "Специалист",
-      "age": 34,
-      "company": false,
-      "npc": false,
-      "portrait": "modules/mymothership/assets/vp/portraits/lahti.webp",
-      "preview": "<p><strong>Вид:</strong> лётные очки на лбу, вечно в перчатках без пальцев, на приборной панели фото дочери.</p><p><strong>Манера:</strong> барабанит пальцами по всему, шутит в стрессе.</p><p><strong>О чём думает:</strong> о ближайшей задаче.</p><p><strong>Желание:</strong> вернуться на Приемную-2 ради дочери.</p>"
-    },
-    {
-      "slug": "tanabe",
-      "actorId": "VGXLOl1Ue4AAl2YE",
-      "name": "Йоко Танабэ",
-      "job": "Химик-аналитик",
-      "cls": "Учёный",
-      "age": 37,
-      "company": true,
-      "npc": false,
-      "portrait": "modules/mymothership/assets/vp/portraits/tanabe.webp",
-      "preview": "<p><em>Меряет чистоту газа.</em></p><p><strong>Вид:</strong> очки, аккуратная коса, безупречно чистый лабораторный халат, сменные перчатки, флаконы проб на поясе.</p><p><strong>Манера:</strong> точные формулировки, «приблизительно».</p><p><strong>О чём думает:</strong> о приборах.</p><p><strong>Желание:</strong> доставить улов, выжить, исполнять свои обязанности.</p>"
-    },
-    {
       "slug": "otieno",
       "actorId": "hwckqpxPgiXrNa8M",
       "name": "Ханна Отиено",
-      "job": "Врач",
+      "job": "Врач и химик-аналитик",
       "cls": "Учёный",
       "age": 45,
       "company": false,
       "npc": false,
       "portrait": "modules/mymothership/assets/vp/portraits/otieno.webp",
-      "preview": "<p><em>Режет и шьёт.</em></p><p><strong>Вид:</strong> кудри, шрамы на щеке, закатанные рукава, следы старых ожогов на руках, в кармане фляжка.</p><p><strong>Манера:</strong> чёрный юмор, ни во что не верит.</p><p><strong>Чем думает:</strong> скальпель.</p><p><strong>Желание:</strong> подзаработать на стороне — частная биолаборатория платит за редкие образцы больше, чем Компания за весь рейс.</p>"
-    },
-    {
-      "slug": "haddad",
-      "actorId": "RqVlZgTWOhmbgIfB",
-      "name": "Карим Хаддад",
-      "job": "Ремонтник",
-      "cls": "Специалист",
-      "age": 24,
-      "company": false,
-      "npc": false,
-      "portrait": "modules/mymothership/assets/vp/portraits/haddad.webp",
-      "preview": "<p><em>Младший.</em></p><p><strong>Вид:</strong> худой, в слишком большом скафандре, на плече камера.</p><p><strong>Манера:</strong> говорит быстро, всё принимает близко к сердцу.</p><p><strong>Чем думает:</strong> сердце.</p><p><strong>Желание:</strong> перевестись на пассажирский лайнер — заявка уже подана.</p>"
+      "preview": "<p><em>Режет, шьёт и меряет газ.</em></p><p><strong>Вид:</strong> кудри, шрамы на щеке, закатанные рукава, следы старых ожогов на руках, лабораторный халат поверх медкостюма, флаконы проб на поясе, в кармане фляжка.</p><p><strong>Манера:</strong> чёрный юмор, ни во что не верит.</p><p><strong>Чем думает:</strong> скальпель и микроскоп.</p><p><strong>Желание:</strong> подзаработать на стороне — частная биолаборатория платит за редкие образцы больше, чем Компания за весь рейс.</p>"
     },
     {
       "slug": "vargo",
       "actorId": "fVHy5SeMkXDNKZfb",
       "name": "Сэм Варго",
-      "job": "Оператор забора",
+      "job": "Второй механик",
       "cls": "",
       "age": 29,
       "company": false,
       "npc": true,
       "portrait": "modules/mymothership/assets/vp/portraits/vargo.webp",
-      "preview": "<p><em>Оператор забора.</em> Лучший друг Карима.</p>"
-    },
-    {
-      "slug": "holm",
-      "actorId": "7fJsLe0iDqPDdNiH",
-      "name": "«Папа» Тео Хольм",
-      "job": "Кок",
-      "cls": "Морпех",
-      "age": 55,
-      "company": false,
-      "npc": false,
-      "portrait": "modules/mymothership/assets/vp/portraits/holm.webp",
-      "preview": "<p><em>Бывший морпех.</em></p><p><strong>Вид:</strong> огромный; на камбузе вместо колпака — старая каска морпеха с номером 81; фартук поверх армейской майки, шрам через бровь.</p><p><strong>Манера:</strong> всех кормит, всех зовёт «малыш».</p><p><strong>О чём думает:</strong> о еде и об экипаже.</p><p><strong>Желание:</strong> чтобы молодые дожили до порта.</p>"
+      "preview": "<p><em>Второй механик.</em> Работает под началом Лолы.</p>"
     },
     {
       "slug": "kruger",

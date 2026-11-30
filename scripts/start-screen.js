@@ -62,8 +62,9 @@ export async function ensureAllCrew() {
 
 // Ревизия листов экипажа в компендиуме. Поднять, когда меняются биографии, заметки или снаряжение,
 // — смотритель получит предложение обновить листы в мире.
-export const CREW_REV = 3; // 2 — правки автора 2026-11-29: био, снаряжение, симпатии/антипатии, заметки очищены
+export const CREW_REV = 4; // 2 — правки автора 2026-11-29: био, снаряжение, симпатии/антипатии, заметки очищены
 // 3 — биографии без спойлеров (тварь, двигатель, жребий): скрытую агенду автор раздаёт по ходу игры
+// 4 — экипаж 8 (2026-11-30): Рут — старпом и пилот, Ханна — врач и химик-аналитик, Сэм — второй механик
 
 /** Обновить листы экипажа в мире из компендиума: биография, заметки, снаряжение и навыки.
  *  Характеристики, здоровье, стресс, владельцы и токены не трогаем — их могли поменять за игрой. */
@@ -169,6 +170,30 @@ async function giveCrew(slug) {
   recalcTaken();
 }
 
+/** Забрать персонажа у игроков: с листа снимаются все личные права (остаётся только «по умолчанию»),
+ *  а у кого он был назначен персонажем — назначение снимается. */
+async function takeCrew(slug) {
+  if (!game.user.isGM) return;
+  const c = crewBySlug(slug);
+  const actor = crewActor(slug);
+  if (!c || !actor) return;
+  const holders = game.users.filter((u) => !u.isGM && (u.character?.id === actor.id || (actor.ownership?.[u.id] ?? 0) > 0));
+  const names = holders.map((u) => esc(u.name)).join(", ") || "никто";
+  const ok = await foundry.applications.api.DialogV2.confirm({
+    window: { title: `Забрать у игрока: ${c.name}` },
+    content: `<p>Сейчас у листа права: <strong>${names}</strong>.</p>
+      <p class="hint">Все права игроков на лист снимутся, персонаж освободится и снова появится кнопка «Отдать игроку». Характеристики, раны и снаряжение не меняются.</p>`,
+    yes: { label: "Забрать" },
+    no: { label: "Отмена" },
+    rejectClose: false
+  });
+  if (!ok) return;
+  const reset = Object.fromEntries(Object.keys(actor.ownership ?? {}).filter((id) => id !== "default").map((id) => [`ownership.-=${id}`, null]));
+  if (Object.keys(reset).length) await actor.update(reset);
+  for (const u of game.users) if (u.character?.id === actor.id) await u.update({ character: null });
+  recalcTaken();
+}
+
 // ---------- музыка: плейлист «Вступление» ----------
 
 const introPlaylist = () =>
@@ -271,6 +296,7 @@ function cardHtml(c, taken, isGM) {
       </span>
     </button>
     ${isGM && !player && !c.npc ? `<button type="button" class="mm-s-give mm-s-gm" data-start="give" data-slug="${esc(c.slug)}">Отдать игроку</button>` : ""}
+    ${isGM && player ? `<button type="button" class="mm-s-give mm-s-take mm-s-gm" data-start="take" data-slug="${esc(c.slug)}">Забрать у игрока</button>` : ""}
   </div>`;
 }
 
@@ -294,7 +320,7 @@ function stageHtml() {
     <section class="mm-s-title">
       <p class="mm-s-kicker">Mothership 1e · ваншот</p>
       <h1>Восходящий<br>поток</h1>
-      <p class="mm-s-hook">Двенадцать человек экипажа, облака газового гиганта и решения, за которые никто не захочет отвечать.</p>
+      <p class="mm-s-hook">Восемь человек экипажа, облака газового гиганта и решения, за которые никто не захочет отвечать.</p>
     </section>
 
     <aside class="mm-s-passport">
@@ -307,7 +333,7 @@ function stageHtml() {
           <dt>Приписка</dt><dd>станция «Приемная-2»</dd>
           <dt>Планета</dt><dd>«Четырнадцатая» [KG-414]</dd>
           <dt>Груз</dt><dd>водород, гелий-3</dd>
-          <dt>Экипаж</dt><dd>12 человек</dd>
+          <dt>Экипаж</dt><dd>8 человек</dd>
           <dt>Капитан</dt><dd>Аугусто Ферро</dd>
         </dl>
         <div class="mm-s-quota">
@@ -356,6 +382,7 @@ async function onClick(event) {
   switch (btn.dataset.start) {
     case "open": return openCrew(slug);
     case "give": return giveCrew(slug);
+    case "take": return takeCrew(slug);
     case "music": return musicAction(btn.dataset.kind);
     case "admin": {
       const open = foundry.applications.instances?.get("mm-start-admin");

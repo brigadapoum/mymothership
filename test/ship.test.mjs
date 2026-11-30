@@ -43,7 +43,7 @@ test("каналы: два, пустые по умолчанию, кадр по 
   assert.equal(f, "cover");
 });
 
-test("экипаж: все 12 на плитке, Сэм скрыт и марионеткой", () => {
+test("экипаж: все 8 на плитке, Сэм скрыт и марионеткой", () => {
   assert.deepEqual(START.map((s) => s.slug).sort(), crew.map((c) => c.slug).sort());
   for (const s of START) assert.ok(s.x > 40 && s.y > 40 && s.x < TILE.w - 40 && s.y < TILE.h - 40, `${s.slug} за планом`);
   const sam = START.find((s) => s.slug === "vargo");
@@ -126,6 +126,6 @@ test("портрет при наведении: чей токен — для п�
   assert.equal(crewSlug({ tokenSrc: "tokens/goblin.png", actorImg: "icons/svg/mystery-man.svg" }), null);
   assert.deepEqual(captionFor("Йоко Танабэ", "Химик-аналитик"), { name: "Йоко Танабэ", job: "Химик-аналитик" });
   const crew = JSON.parse(fs.readFileSync(path.join(root, "assets", "vp", "crew.json"), "utf8")).crew;
-  assert.equal(crew.length, 12);
+  assert.equal(crew.length, 8);
   for (const c of crew) assert.ok(c.job, c.slug);
 });

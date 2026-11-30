@@ -30,7 +30,7 @@
       "min": 0,
       "label": "Кровотечение"
     },
-    "biography": "<p><em>Старпом, 41 год. Холодный расчёт.</em></p><p><strong>Вид:</strong> чёрные волосы, серьги, пристальный взгляд, термокружка.</p><p><strong>Манера:</strong> отвечает вопросом на вопрос.</p><p><strong>О чём думает:</strong> о порядке.</p><p><strong>Желание:</strong> капитанское кресло — Компания намекнула, что место освободится, если Ферро оступится.</p><p><strong>Польза:</strong> навигация по документам, расчёт топлива и высоты, знает регламенты Компании наизусть.</p><p><strong>Где в момент удара:</strong> мостик.</p><p><strong>Антипатия:</strong> <strong>Капитан Ферро</strong> — его промахи — её шанс на капитанское кресло.</p>",
+    "biography": "<p><em>Старпом и пилот, 41 год. Холодный расчёт.</em></p><p><strong>Вид:</strong> чёрные волосы, серьги, пристальный взгляд, термокружка.</p><p><strong>Манера:</strong> отвечает вопросом на вопрос.</p><p><strong>О чём думает:</strong> о порядке.</p><p><strong>Желание:</strong> капитанское кресло — Компания намекнула, что место освободится, если Ферро оступится.</p><p><strong>Польза:</strong> единственный пилот на борту: удержит танкер в любом потоке. Расчёт топлива и высоты, регламенты Компании наизусть.</p><p><strong>Где в момент удара:</strong> мостик, за штурвалом.</p><p><strong>Антипатия:</strong> <strong>Капитан Ферро</strong> — его промахи — её шанс на капитанское кресло.</p>",
     "notes": "",
     "weight": {
       "current": 0,
@@ -40,7 +40,7 @@
       "value": "Специалист"
     },
     "rank": {
-      "value": "Старпом"
+      "value": "Старпом и пилот"
     },
     "pronouns": {
       "value": "она"
@@ -252,16 +252,16 @@
       "_key": "!actors.items!iBVjcw4L0CCU0qfD.cAq8kIaidj46L6iG"
     },
     {
-      "name": "Физика",
+      "name": "Пилотирование",
       "type": "skill",
-      "img": "systems/mothership-fr/images/icons/skills/physics.png",
+      "img": "systems/mothership-fr/images/icons/skills/piloting.png",
       "system": {
-        "description": "<p>Материя, движение, энергия и их действие в пространстве и времени.</p>",
+        "description": "<p>Управление летательными аппаратами, кораблями и другим транспортом.</p>",
         "rank": "Expert",
         "bonus": 15,
         "prerequisite_ids": []
       },
-      "_id": "37VZvXzPI48tGqPP",
+      "_id": "VsjZodfpUyIQaPdO",
       "effects": [],
       "flags": {},
       "folder": null,
@@ -274,7 +274,7 @@
         "systemId": "mothership-fr",
         "systemVersion": "1.8.21"
       },
-      "_key": "!actors.items!iBVjcw4L0CCU0qfD.37VZvXzPI48tGqPP"
+      "_key": "!actors.items!iBVjcw4L0CCU0qfD.VsjZodfpUyIQaPdO"
     },
     {
       "name": "Униформа Компании",
@@ -406,6 +406,31 @@
         "systemVersion": "1.8.21"
       },
       "_key": "!actors.items!iBVjcw4L0CCU0qfD.YB49dMEKd6TTc41o"
+    },
+    {
+      "name": "Лётные очки",
+      "type": "item",
+      "img": "systems/mothership-fr/images/icons/equipment/infrared_goggles.png",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "weight": 0,
+        "cost": 0
+      },
+      "_id": "qY9vS3bsHoJKtZbt",
+      "effects": [],
+      "flags": {},
+      "folder": null,
+      "sort": 1000000,
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "mothership-fr",
+        "systemVersion": "1.8.21"
+      },
+      "_key": "!actors.items!iBVjcw4L0CCU0qfD.qY9vS3bsHoJKtZbt"
     }
   ],
   "effects": [],
@@ -416,7 +441,8 @@
     "mymothership": {
       "crew": "okafor",
       "pregen": true,
-      "recommended": false
+      "recommended": false,
+      "reserve": false
     }
   },
   "_stats": {

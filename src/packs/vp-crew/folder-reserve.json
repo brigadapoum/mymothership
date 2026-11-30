@@ -1,0 +1,17 @@
+{
+  "_id": "aqUVoIqfTxtTJ1UM",
+  "_key": "!folders!aqUVoIqfTxtTJ1UM",
+  "name": "Запас — убраны после теста",
+  "type": "Actor",
+  "folder": null,
+  "sorting": "m",
+  "sort": 400000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "13.351",
+    "systemId": "mothership-fr",
+    "systemVersion": "1.8.21"
+  }
+}

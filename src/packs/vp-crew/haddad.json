@@ -4,7 +4,7 @@
   "name": "Карим Хаддад",
   "type": "character",
   "img": "modules/mymothership/assets/vp/portraits/haddad.webp",
-  "folder": "YNiGIgtnA7hGSgot",
+  "folder": "aqUVoIqfTxtTJ1UM",
   "sort": 700000,
   "system": {
     "health": {
@@ -460,8 +460,9 @@
   "flags": {
     "mymothership": {
       "crew": "haddad",
-      "pregen": true,
-      "recommended": false
+      "pregen": false,
+      "recommended": false,
+      "reserve": true
     }
   },
   "_stats": {

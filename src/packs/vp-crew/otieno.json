@@ -4,7 +4,7 @@
   "name": "Ханна Отиено",
   "type": "character",
   "img": "modules/mymothership/assets/vp/portraits/otieno.webp",
-  "folder": "YNiGIgtnA7hGSgot",
+  "folder": "TxVSZOyPsIglpn80",
   "sort": 800000,
   "system": {
     "health": {
@@ -30,7 +30,7 @@
       "min": 0,
       "label": "Кровотечение"
     },
-    "biography": "<p><em>Врач, 45 лет. Режет и шьёт.</em></p><p><strong>Вид:</strong> кудри, шрамы на щеке, закатанные рукава, следы старых ожогов на руках, в кармане фляжка.</p><p><strong>Манера:</strong> чёрный юмор, ни во что не верит.</p><p><strong>Чем думает:</strong> скальпель.</p><p><strong>Желание:</strong> подзаработать на стороне — частная биолаборатория платит за редкие образцы больше, чем Компания за весь рейс.</p><p><strong>Польза:</strong> медицина, хирургия, вскрытия.</p><p><strong>Где в момент удара:</strong> медотсек.</p><p><strong>Антипатия:</strong> <strong>Тед</strong> — сторожевой пёс Компании. <strong>Йоко</strong> — компанейская отличница, которая сдаст любого по регламенту.</p>",
+    "biography": "<p><em>Врач и химик-аналитик, 45 лет. Режет, шьёт и меряет газ.</em></p><p><strong>Вид:</strong> кудри, шрамы на щеке, закатанные рукава, следы старых ожогов на руках, лабораторный халат поверх медкостюма, флаконы проб на поясе, в кармане фляжка.</p><p><strong>Манера:</strong> чёрный юмор, ни во что не верит.</p><p><strong>Чем думает:</strong> скальпель и микроскоп.</p><p><strong>Желание:</strong> подзаработать на стороне — частная биолаборатория платит за редкие образцы больше, чем Компания за весь рейс.</p><p><strong>Польза:</strong> медицина и хирургия; ведёт лабораторию проб — знает, что в цистернах и чем дышит улов.</p><p><strong>Где в момент удара:</strong> лаборатория проб.</p><p><strong>Антипатия:</strong> <strong>Тед</strong> — сторожевой пёс Компании.</p>",
     "notes": "",
     "weight": {
       "current": 0,
@@ -40,7 +40,7 @@
       "value": "Учёный"
     },
     "rank": {
-      "value": "Врач"
+      "value": "Врач и химик-аналитик"
     },
     "pronouns": {
       "value": "она"
@@ -227,16 +227,16 @@
       "_key": "!actors.items!hwckqpxPgiXrNa8M.RBkhv5ks7hQTgciW"
     },
     {
-      "name": "Полевая медицина",
+      "name": "Патология",
       "type": "skill",
-      "img": "systems/mothership-fr/images/icons/skills/field_medicine.png",
+      "img": "systems/mothership-fr/images/icons/skills/pathology.png",
       "system": {
-        "description": "<p>Неотложная помощь и лечение.</p>",
+        "description": "<p>Причины и последствия болезней.</p>",
         "rank": "Expert",
         "bonus": 15,
         "prerequisite_ids": []
       },
-      "_id": "QPbkbDk0parB0tVV",
+      "_id": "2rYyxUdT86cgjaAk",
       "effects": [],
       "flags": {},
       "folder": null,
@@ -249,7 +249,7 @@
         "systemId": "mothership-fr",
         "systemVersion": "1.8.21"
       },
-      "_key": "!actors.items!hwckqpxPgiXrNa8M.QPbkbDk0parB0tVV"
+      "_key": "!actors.items!hwckqpxPgiXrNa8M.2rYyxUdT86cgjaAk"
     },
     {
       "name": "Хирургия",
@@ -426,6 +426,56 @@
         "systemVersion": "1.8.21"
       },
       "_key": "!actors.items!hwckqpxPgiXrNa8M.1nw9NtRyk3BOPqFB"
+    },
+    {
+      "name": "Комплект для сбора образцов",
+      "type": "item",
+      "img": "systems/mothership-fr/images/icons/equipment/sample_collection_kit.png",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "weight": 0,
+        "cost": 0
+      },
+      "_id": "CA4mzaMlqmBKxD84",
+      "effects": [],
+      "flags": {},
+      "folder": null,
+      "sort": 1000000,
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "mothership-fr",
+        "systemVersion": "1.8.21"
+      },
+      "_key": "!actors.items!hwckqpxPgiXrNa8M.CA4mzaMlqmBKxD84"
+    },
+    {
+      "name": "Флаконы проб на поясе",
+      "type": "item",
+      "img": "systems/mothership-fr/images/icons/equipment/vial_of_acid.png",
+      "system": {
+        "description": "",
+        "quantity": 1,
+        "weight": 0,
+        "cost": 0
+      },
+      "_id": "Stf7o9Dp5K4dgF9v",
+      "effects": [],
+      "flags": {},
+      "folder": null,
+      "sort": 1100000,
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "13.351",
+        "systemId": "mothership-fr",
+        "systemVersion": "1.8.21"
+      },
+      "_key": "!actors.items!hwckqpxPgiXrNa8M.Stf7o9Dp5K4dgF9v"
     }
   ],
   "effects": [],
@@ -436,7 +486,8 @@
     "mymothership": {
       "crew": "otieno",
       "pregen": true,
-      "recommended": false
+      "recommended": true,
+      "reserve": false
     }
   },
   "_stats": {

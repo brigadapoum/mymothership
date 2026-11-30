@@ -4,7 +4,7 @@
   "name": "«Папа» Тео Хольм",
   "type": "character",
   "img": "modules/mymothership/assets/vp/portraits/holm.webp",
-  "folder": "YNiGIgtnA7hGSgot",
+  "folder": "aqUVoIqfTxtTJ1UM",
   "sort": 1000000,
   "system": {
     "health": {
@@ -435,8 +435,9 @@
   "flags": {
     "mymothership": {
       "crew": "holm",
-      "pregen": true,
-      "recommended": false
+      "pregen": false,
+      "recommended": false,
+      "reserve": true
     }
   },
   "_stats": {

@@ -4,7 +4,7 @@
   "name": "Йоко Танабэ",
   "type": "character",
   "img": "modules/mymothership/assets/vp/portraits/tanabe.webp",
-  "folder": "TxVSZOyPsIglpn80",
+  "folder": "aqUVoIqfTxtTJ1UM",
   "sort": 200000,
   "system": {
     "health": {
@@ -415,8 +415,9 @@
   "flags": {
     "mymothership": {
       "crew": "tanabe",
-      "pregen": true,
-      "recommended": true
+      "pregen": false,
+      "recommended": false,
+      "reserve": true
     }
   },
   "_stats": {

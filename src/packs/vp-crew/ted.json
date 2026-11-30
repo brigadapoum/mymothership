@@ -441,7 +441,8 @@
     "mymothership": {
       "crew": "ted",
       "pregen": true,
-      "recommended": true
+      "recommended": true,
+      "reserve": false
     }
   },
   "_stats": {

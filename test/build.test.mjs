@@ -66,7 +66,7 @@ test("все картинки и шрифты, на которые есть сс
   }
 });
 
-test("прегены: 10 персонажей, капитан и Сэм-марионетка, цифры в пределах 1e", () => {
+test("прегены: 6 персонажей, 4 в запасе, капитан и Сэм-марионетка, цифры в пределах 1e", () => {
   const dir = path.join(root, "src", "packs", "vp-crew");
   const all = fs.readdirSync(dir).filter((f) => !f.startsWith("folder-"))
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
@@ -76,7 +76,8 @@ test("прегены: 10 персонажей, капитан и Сэм-мари
   assert.equal(sam.system.stats.combat.value, 50);
   assert.equal(sam.system.stats.instinct.value, 65);
   const actors = all.filter((a) => a !== sam);
-  assert.equal(actors.filter((a) => a.flags.mymothership.pregen).length, 10);
+  assert.equal(actors.filter((a) => a.flags.mymothership.pregen).length, 6);
+  assert.equal(actors.filter((a) => a.flags.mymothership.reserve).length, 4);
   assert.equal(actors.filter((a) => a.flags.mymothership.recommended).length, 4);
   for (const a of actors) {
     assert.equal(a.type, "character");

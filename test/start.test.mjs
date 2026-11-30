@@ -37,11 +37,11 @@ test("кто занят: владельцы и персонаж игрока, с
   assert.ok(!sameMap({ a: "1" }, {}));
 });
 
-test("галерея: 12 по старшинству, пометки как в макете", () => {
+test("галерея: экипаж 8 по старшинству, пометки как в макете", () => {
   const c = crewData.crew;
-  assert.deepEqual(c.map((x) => x.slug), ["ferro", "okafor", "kovalchik", "oke", "lahti", "tanabe", "otieno", "haddad", "vargo", "holm", "kruger", "ted"]);
+  assert.deepEqual(c.map((x) => x.slug), ["ferro", "okafor", "kovalchik", "oke", "otieno", "vargo", "kruger", "ted"]);
   assert.deepEqual(c.filter((x) => x.npc).map((x) => x.slug), ["ferro", "vargo"]);
-  assert.deepEqual(c.filter((x) => x.company).map((x) => x.slug), ["okafor", "tanabe", "kruger", "ted"]);
+  assert.deepEqual(c.filter((x) => x.company).map((x) => x.slug), ["okafor", "kruger", "ted"]);
   assert.deepEqual(c.filter((x) => !x.cls).map((x) => x.slug), ["ferro", "vargo"]);
   assert.equal(c.find((x) => x.slug === "ted").age, null);
   for (const x of c) {
@@ -80,19 +80,24 @@ test("слой рисуется: у игрока без кнопок смотр�
   assert.ok(player.includes("Восходящий<br>поток"));
   assert.ok(player.includes("«Пеликан» [МПАД-7/12]"));
   assert.ok(player.includes("«Четырнадцатая» [KG-414]"));
-  assert.equal((player.match(/data-start="open"/g) ?? []).length, 12);
+  assert.equal((player.match(/data-start="open"/g) ?? []).length, 8);
   assert.ok(player.includes("Занят · Аня"));
-  assert.equal((player.match(/is-company/g) ?? []).length, 4);
+  assert.equal((player.match(/is-company/g) ?? []).length, 3);
   assert.equal((player.match(/is-npc/g) ?? []).length, 2);
   assert.ok(!player.includes("data-start=\"give\""));
   assert.ok(!player.includes("Отдать игроку"));
+  assert.ok(!player.includes("data-start=\"take\""), "забирать может только смотритель");
   assert.ok(!player.includes("Минус восемь"));
 
   stubFoundry({ isGM: true, taken: { kovalchik: "Аня" } });
   const gm = _test.stageHtml();
   assert.ok(!gm.includes("вступлени"), "кнопки вступления больше нет");
-  // отдать можно 9 свободных персонажей игроков: 12 − капитан − Сэм − занятая Лола
-  assert.equal((gm.match(/data-start="give"/g) ?? []).length, 9);
+  // отдать можно 5 свободных персонажей игроков: 8 − капитан − Сэм − занятая Лола
+  assert.equal((gm.match(/data-start="give"/g) ?? []).length, 5);
+  // забрать — только у занятой Лолы
+  assert.equal((gm.match(/data-start="take"/g) ?? []).length, 1);
+  assert.ok(gm.includes('data-start="take" data-slug="kovalchik"'));
+  assert.ok(gm.includes("8 человек") && gm.includes("Восемь человек экипажа"));
 });
 
 
@@ -115,5 +120,17 @@ test("биографии и карточки галереи — без спой�
     const bio = a.system.biography.replace("двигатель, раструб", "");
     assert.ok(!bad.test(bio), `${c.slug}: спойлер в биографии`);
     assert.ok(!bad.test(c.preview ?? ""), `${c.slug}: спойлер в карточке галереи`);
+  }
+});
+
+test("запас: убранные после теста — в компендиуме, но не в галерее", () => {
+  const dir = path.join(root, "src", "packs", "vp-crew");
+  const gallery = new Set(crewData.crew.map((x) => x.slug));
+  const folder = JSON.parse(fs.readFileSync(path.join(dir, "folder-reserve.json"), "utf8"));
+  for (const slug of ["lahti", "haddad", "tanabe", "holm"]) {
+    const a = JSON.parse(fs.readFileSync(path.join(dir, `${slug}.json`), "utf8"));
+    assert.equal(a.folder, folder._id, `${slug}: не в папке «Запас»`);
+    assert.ok(a.flags.mymothership.reserve && !a.flags.mymothership.pregen);
+    assert.ok(!gallery.has(slug), `${slug}: в галерее`);
   }
 });
